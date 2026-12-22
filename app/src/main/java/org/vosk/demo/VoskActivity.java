@@ -61,7 +61,16 @@ private boolean gudduVoiceReady = false;
     public void onCreate(Bundle state) {
         super.onCreate(state);
         setContentView(R.layout.main);
-
+gudduVoice = new android.speech.tts.TextToSpeech(this, status -> {
+    if (status == android.speech.tts.TextToSpeech.SUCCESS) {
+        int hindi = gudduVoice.setLanguage(
+                java.util.Locale.forLanguageTag("hi-IN"));
+        gudduVoiceReady = hindi >= 0;
+        if (!gudduVoiceReady) {
+            resultView.append("Hindi voice phone mein install nahi hai.\n");
+        }
+    }
+});
         // Setup layout
         resultView = findViewById(R.id.result_text);
         setUiState(STATE_START);
