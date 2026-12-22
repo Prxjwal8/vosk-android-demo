@@ -55,7 +55,8 @@ public class VoskActivity extends Activity implements
     private SpeechService speechService;
     private SpeechStreamService speechStreamService;
     private TextView resultView;
-
+    private android.speech.tts.TextToSpeech gudduVoice;
+private boolean gudduVoiceReady = false;
     @Override
     public void onCreate(Bundle state) {
         super.onCreate(state);
