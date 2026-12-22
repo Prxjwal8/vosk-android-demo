@@ -122,7 +122,7 @@ public class VoskActivity extends Activity implements
 
     @Override
     public void onResult(String hypothesis) {
-        resultView.append(hypothesis + "\n");
+      resultView.append(hypothesis + "\n");
     }
 
     @Override
