@@ -141,7 +141,11 @@ gudduVoice = new android.speech.tts.TextToSpeech(this, status -> {
 
         if (text.contains("guddu") || text.contains("गुड्डू")) {
             resultView.append("Guddu: Haan ji, bolo!\n");
-        }
+        if (gudduVoiceReady) {
+    gudduVoice.speak("हाँ जी, बोलो!",
+            android.speech.tts.TextToSpeech.QUEUE_FLUSH,
+            null, "guddu_reply");
+        }}
     } catch (org.json.JSONException e) {
         android.util.Log.w("Guddu", "Speech result samajh nahi aaya", e);
     }
