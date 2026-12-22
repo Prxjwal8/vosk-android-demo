@@ -122,7 +122,19 @@ public class VoskActivity extends Activity implements
 
     @Override
     public void onResult(String hypothesis) {
-      resultView.append(hypothesis + "\n");
+    resultView.append(hypothesis + "\n");
+
+    try {
+        String text = new org.json.JSONObject(hypothesis)
+                .optString("text", "")
+                .toLowerCase(java.util.Locale.ROOT);
+
+        if (text.contains("guddu") || text.contains("गुड्डू")) {
+            resultView.append("Guddu: Haan ji, bolo!\n");
+        }
+    } catch (org.json.JSONException e) {
+        android.util.Log.w("Guddu", "Speech result samajh nahi aaya", e);
+    }
     }
 
     @Override
